@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente pessoal · exemplo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="agent-chat.css">
+<style>
+  :root { --sc-canvas: #f6f3e9; --sc-surface: #fffdf7; --sc-ink: #1a1a1a; --sc-ink-soft: #5e5a50; --sc-accent: #ff5a1f; --accent-text: #b83a0c;
+          --sc-font-text: "Geist", system-ui, sans-serif; --sc-font-mono: "Geist Mono", ui-monospace, monospace; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--sc-canvas); color: var(--sc-ink); font: 16px/1.55 var(--sc-font-text); }
+  main { max-width: 520px; padding: 24px; display: grid; gap: 16px; }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; line-height: 1.1; }
+  p { margin: 0; color: var(--sc-ink-soft); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; font: 600 15px/1 var(--sc-font-text); cursor: pointer; justify-self: start; }
+  .btn--accent { background: var(--sc-accent); color: var(--sc-ink); }
+  .btn--sm { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+</style>
+<script src="agent-chat.js" defer></script>
+<script src="example.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Agente pessoal</h1>
+  <p>Página mínima para testar o agente. No portfólio, o mesmo chat abre a partir da lista de projetos.</p>
+  <button class="btn btn--accent" type="button" id="talk" disabled>Conversar com o agente</button>
+  <p id="state" role="status"></p>
+</main>
+</body>
+</html>

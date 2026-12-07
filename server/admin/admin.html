@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · agente pessoal</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/admin-assets/admin.css">
+<script src="/admin-assets/admin.js" defer></script>
+</head>
+<body>
+
+<!-- Login -->
+<main class="login" id="login" hidden>
+  <form class="login__card" id="login-form" autocomplete="on">
+    <span class="mark" aria-hidden="true">t.</span>
+    <h1>Painel do agente</h1>
+    <label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+    <label>Senha <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn btn--accent" type="submit">Entrar</button>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </form>
+</main>
+
+<!-- App -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <span class="mark" aria-hidden="true">t.</span>
+    <strong>Painel do agente</strong>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="agent" aria-selected="true">Agente</button>
+      <button role="tab" data-tab="kb" aria-selected="false">Base de conhecimento</button>
+      <button role="tab" data-tab="projects" aria-selected="false">Projetos</button>
+    </nav>
+    <a class="top__site" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+    <button class="btn btn--ghost btn--sm" id="logout">Sair</button>
+  </header>
+
+  <!-- AGENT -->
+  <section class="panel" data-panel="agent">
+    <div class="status" id="status"></div>
+    <form id="settings-form" class="grid">
+      <fieldset>
+        <legend>LLM (OpenRouter)</legend>
+        <label class="check"><input type="checkbox" name="agent_enabled"> Agente ligado no site</label>
+        <label>Chave da OpenRouter <input type="password" name="openrouter_api_key" autocomplete="off" placeholder="cole para salvar ou trocar"></label>
+        <p class="hint" id="or-hint"></p>
+        <button type="button" class="link" data-clear="openrouter_api_key">Remover chave salva</button>
+        <label>Modelo <input name="model" list="models" required></label>
+        <datalist id="models"></datalist>
+        <button type="button" class="link" id="load-models">Carregar lista de modelos da OpenRouter</button>
+        <div class="row3">
+          <label>Temperatura <input type="number" name="temperature" step="0.1" min="0" max="2"></label>
+          <label>Máx. tokens <input type="number" name="max_tokens" min="50" max="4000"></label>
+          <label>Trechos (top_k) <input type="number" name="top_k" min="1" max="20"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>RAG (Pinecone)</legend>
+        <label>Chave da Pinecone <input type="password" name="pinecone_api_key" autocomplete="off" placeholder="cole para salvar ou trocar"></label>
+        <p class="hint" id="pc-hint"></p>
+        <button type="button" class="link" data-clear="pinecone_api_key">Remover chave salva</button>
+        <div class="row2">
+          <label>Índice <input name="pinecone_index"></label>
+          <label>Namespace <input name="pinecone_namespace"></label>
+        </div>
+        <div class="row3">
+          <label>Nuvem <input name="pinecone_cloud"></label>
+          <label>Região <input name="pinecone_region"></label>
+          <label>Modelo de embedding <input name="embed_model"></label>
+        </div>
+        <p class="hint">O índice é criado na primeira indexação, com embeddings integrados da Pinecone. Mudar o modelo de embedding exige um índice novo.</p>
+      </fieldset>
+      <fieldset class="wide">
+        <legend>Comportamento</legend>
+        <label>Instruções do sistema <textarea name="system_prompt" rows="10"></textarea></label>
+        <div class="row2">
+          <label>Boas-vindas (PT) <textarea name="welcome_pt" rows="2"></textarea></label>
+          <label>Boas-vindas (EN) <textarea name="welcome_en" rows="2"></textarea></label>
+          <label>Sugestões (PT, uma por linha) <textarea name="suggestions_pt" rows="3"></textarea></label>
+          <label>Sugestões (EN, uma por linha) <textarea name="suggestions_en" rows="3"></textarea></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Limites para visitantes</legend>
+        <div class="row2">
+          <label>Mensagens por IP a cada 10 min <input type="number" name="rate_per_10min" min="1"></label>
+          <label>Mensagens por dia (total) <input type="number" name="daily_cap" min="1"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Testar</legend>
+        <div class="testchat" id="testchat" aria-live="polite"></div>
+        <div class="testchat__in"><input id="test-input" placeholder="Pergunte algo ao agente"><button type="button" class="btn btn--ghost btn--sm" id="test-send">Enviar</button></div>
+      </fieldset>
+      <div class="actions wide"><button class="btn btn--accent" type="submit">Salvar configurações</button><span class="msg" id="settings-msg" role="status"></span></div>
+    </form>
+  </section>
+
+  <!-- KB -->
+  <section class="panel" data-panel="kb" hidden>
+    <div class="split">
+      <aside>
+        <div class="actions"><button class="btn btn--ghost btn--sm" id="doc-new">Novo documento</button><button class="btn btn--accent btn--sm" id="reindex">Reindexar no Pinecone</button></div>
+        <p class="msg" id="kb-msg" role="status"></p>
+        <ul class="list" id="doc-list"></ul>
+      </aside>
+      <form id="doc-form" class="editor">
+        <label>Título <input name="title" required maxlength="160"></label>
+        <label>Conteúdo (texto ou Markdown; parágrafos separados por linha em branco) <textarea name="body" rows="22"></textarea></label>
+        <div class="actions"><button class="btn btn--accent" type="submit">Salvar documento</button><button type="button" class="btn btn--ghost" id="doc-del">Excluir</button><span class="msg" id="doc-msg" role="status"></span></div>
+        <p class="hint">Depois de salvar, clique em “Reindexar no Pinecone” para o agente usar o texto novo.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="panel" data-panel="projects" hidden>
+    <div class="split">
+      <aside>
+        <div class="actions"><button class="btn btn--ghost btn--sm" id="proj-new">Novo projeto</button></div>
+        <p class="hint">A ordem aqui é a ordem da segunda seção do site. Desmarque para esconder.</p>
+        <ol class="list list--proj" id="proj-list"></ol>
+      </aside>
+      <form id="proj-form" class="editor">
+        <div class="row2">
+          <label>Tipo <select name="kind"><option value="site">Site ou projeto</option><option value="agent">Agente (abre a conversa)</option></select></label>
+          <label class="check"><input type="checkbox" name="visible"> Aparece no site</label>
+          <label>Nome (PT) <input name="name_pt" required></label>
+          <label>Nome (EN) <input name="name_en"></label>
+          <label>Status (PT) <input name="status_pt"></label>
+          <label>Status (EN) <input name="status_en"></label>
+        </div>
+        <label>Descrição (PT) <textarea name="desc_pt" rows="3"></textarea></label>
+        <label>Descrição (EN) <textarea name="desc_en" rows="3"></textarea></label>
+        <div class="row2">
+          <label>Link <input name="url" type="url" placeholder="https://"></label>
+          <label>Texto do link <select name="link_kind"><option value="open">Abrir site</option><option value="prev">Abrir prévia</option><option value="demo">Abrir demo</option><option value="code">Ver o código</option><option value="none">Sem link</option></select></label>
+          <label>Documentação (GitHub) <input name="docs_url" type="url" placeholder="https://github.com/…"></label>
+        </div>
+        <div class="row2 shots">
+          <div><span class="lbl">Tela do notebook</span><img id="shot_d_img" alt=""><input type="hidden" name="shot_d"><input type="file" accept="image/jpeg,image/png,image/webp" data-shot="shot_d"></div>
+          <div><span class="lbl">Tela do celular</span><img id="shot_m_img" alt=""><input type="hidden" name="shot_m"><input type="file" accept="image/jpeg,image/png,image/webp" data-shot="shot_m"></div>
+        </div>
+        <p class="hint">Projetos do tipo “Agente” mostram a conversa ao vivo nas telas; as imagens são opcionais.</p>
+        <div class="actions"><button class="btn btn--accent" type="submit">Salvar projeto</button><button type="button" class="btn btn--ghost" id="proj-del">Excluir</button><span class="msg" id="proj-msg" role="status"></span></div>
+      </form>
+    </div>
+  </section>
+</div>
+</body>
+</html>

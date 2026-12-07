@@ -1,0 +1,23 @@
+# This folder also holds the portfolio site; only the agent is published. Everything is ignored except:
+/*
+!/.gitignore
+!/.dockerignore
+!/.env.example
+!/Dockerfile
+!/README.md
+!/agent-chat.js
+!/agent-chat.css
+!/example/
+!/server/
+/server/*
+!/server/app/
+!/server/admin/
+!/server/requirements.txt
+!/server/knowledge/
+/server/knowledge/*
+!/server/knowledge/_exemplo.md
+
+.env
+__pycache__/
+*.pyc
+.DS_Store
