@@ -94,6 +94,7 @@ class Msg(BaseModel):
 class ChatIn(BaseModel):
     messages: list[Msg] = Field(max_length=24)
     lang: str = "pt"
+    page: str = Field(default="", max_length=80)   # what the visitor is looking at, e.g. "trabalhos:<id>"
 
 
 @app.post("/api/agent/chat")
@@ -121,7 +122,7 @@ async def chat(body: ChatIn, request: Request):
 
     async def stream():
         try:
-            async for ev in agent.answer(msgs, lang):
+            async for ev in agent.answer(msgs, lang, body.page):
                 yield "data: " + json.dumps(ev, ensure_ascii=False) + "\n\n"
         except agent.AgentUnavailable as e:
             print("agent unavailable:", e)

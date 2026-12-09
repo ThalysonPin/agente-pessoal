@@ -115,7 +115,7 @@
             parts.forEach(function (ln) {
               if (ln.indexOf('data: ') !== 0) return;
               var ev = JSON.parse(ln.slice(6));
-              if (ev.t) { acc += ev.t; out.textContent = acc; }
+              if (ev.t) { acc += ev.t; out.textContent = acc.replace(/\[\[\s*abrir\s*:\s*([^\]\s]+?)\s*\]\]/gi, '\n→ abre no site: $1'); }
               if (ev.error) out.textContent = 'Agente indisponível (' + ev.error + '). Confira as chaves e o modelo; o log do servidor tem o detalhe.';
               if (ev.done && ev.sources && ev.sources.length) out.textContent = acc + '\n\nFontes: ' + ev.sources.join(', ');
             });

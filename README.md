@@ -33,6 +33,34 @@ visitante ──► site ──► POST /api/agent/chat (SSE)
 
   No portfólio, as telas do notebook e do celular mostram a conversa ao vivo.
 
+## Ações no site
+
+O agente pode abrir uma parte da página quando isso ajuda na conversa. Se o visitante pergunta de um projeto, da
+experiência ou de como entrar em contato, a página rola até lá e mostra o item.
+
+1. O servidor acrescenta ao prompt a lista de alvos: as seções fixas (`inicio`, `trabalhos`, `caderno`, `pasta`,
+   `cartao`) e cada projeto visível (`projeto:<id>`), além do que o visitante está vendo naquele momento.
+   A lista fica no código, e não nas instruções editáveis, para nunca sair de sincronia com a página.
+2. Quando faz sentido, o modelo termina a resposta com uma marcação `[[abrir:ALVO]]`.
+3. O navegador esconde a marcação (inclusive enquanto ela ainda está chegando no streaming), confere se o alvo
+   existe e chama `window.TedspSite.go(ALVO)`. Embaixo da resposta aparece um botão "Mostrando: …" para abrir de novo.
+
+No computador, o chat abre como painel lateral, sem cobrir a página, para que o visitante veja a navegação.
+No celular, o chat ocupa a tela; ele fecha antes de navegar e mostra um aviso.
+
+## Balão do agente
+
+[agent-chat.js](agent-chat.js) cria um botão fixo no canto inferior direito:
+
+- **Personagem 3D:** recortado e colocado à frente de um círculo, com a cabeça saindo da borda.
+- **Movimento:**
+  - flutua e "respira" o tempo todo;
+  - no computador, inclina em 3D na direção do cursor, com o personagem num plano à frente do círculo;
+  - acena ao carregar, ao passar o mouse e de tempos em tempos.
+- **Primeira visita:** mostra um balão de fala uma vez por sessão.
+- **Movimento reduzido:** respeita `prefers-reduced-motion`.
+- **Imagens:** são lidas de `assets/agent/avatar-idle.webp` e `assets/agent/avatar-wave.webp`. Para usar outra pasta, defina `window.TEDSP_AGENT_AVATAR` antes de carregar o script. As imagens do personagem não estão neste repositório. Sem elas, o balão mostra um ícone de chat.
+
 ## Estrutura
 
 ```
