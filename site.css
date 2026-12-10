@@ -206,7 +206,7 @@ main { margin-left: var(--ruler); }
   .obj--print { --w: 30vw; left: 30vw; top: auto; bottom: 17vh; }
 }
 @media (max-width: 600px) and (max-height: 700px), (max-width: 900px) and (orientation: portrait) and (max-height: 700px) {
-  .hero__lede { display: none; }
+  .hero__lede { font-size: var(--sc-t-xs); line-height: 1.45; margin-top: var(--sc-2); max-width: 36ch; }   /* short phones: smaller, never hidden */
   .obj--mug { --w: 22vw; right: -6vw; bottom: 36vh; }
   .obj--laptop { bottom: -22vh; }
   .obj--print { bottom: 9vh; --w: 25vw; }
@@ -515,3 +515,4 @@ main { margin-left: var(--ruler); }
   .js .work__item:not(.is-on) .work__name { min-height: 26px; font-size: var(--sc-t-xs); }
   .work__foot { display: none; }
 }
+@media (max-width: 600px) and (max-height: 600px) { .hero .obj--print, .hero .obj--laptop, .hero .obj--phone { translate: 0 9vh; } }   /* tiny phones: room for the hero text */
