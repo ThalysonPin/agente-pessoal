@@ -72,10 +72,18 @@
   var items = [], layersD = [], layersM = [], active = -1, projects = null, agentCfg = null;
   var L = function () { return root.lang === 'en' ? 'en' : 'pt'; };
   var LINK = {
-    pt: { open: 'Abrir site', prev: 'Abrir prévia', demo: 'Abrir demo', code: 'Ver o código', docs: 'Documentação no GitHub', talk: 'Conversar com o agente', soon: 'O agente está sendo configurado. Volte em breve.' },
-    en: { open: 'Open site', prev: 'Open preview', demo: 'Open demo', code: 'See the code', docs: 'Docs on GitHub', talk: 'Talk to the agent', soon: 'The agent is being set up. Check back soon.' }
+    pt: { open: 'Abrir site', prev: 'Abrir prévia', demo: 'Abrir demo', code: 'Ver o código', case: 'Ler o estudo de caso', docs: 'Documentação no GitHub', tech: 'Tecnologias', talk: 'Conversar com o agente', soon: 'O agente está sendo configurado. Volte em breve.' },
+    en: { open: 'Open site', prev: 'Open preview', demo: 'Open demo', code: 'See the code', case: 'Read the case study', docs: 'Docs on GitHub', tech: 'Technologies', talk: 'Talk to the agent', soon: 'The agent is being set up. Check back soon.' }
   };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function techList(tech, label) {   // "Python, FastAPI" -> chips; Python gets the accent
+    var ul = el('ul', 'tech'); ul.setAttribute('aria-label', label);
+    String(tech || '').split(',').forEach(function (t) {
+      t = t.trim(); if (!t) return;
+      ul.appendChild(el('li', 'tech__i' + (/^python\b/i.test(t) ? ' tech__i--py' : ''), t));
+    });
+    return ul.childNodes.length ? ul : null;
+  }
   function shotLayer(src, w, h) { var a = new Image(); a.alt = ''; a.decoding = 'async'; a.loading = 'lazy'; a.width = w; a.height = h; a.src = src; return a; }
   function agentLayer(small) {
     var d = el('div', 'agentscreen' + (small ? ' agentscreen--m' : ''));
@@ -118,6 +126,7 @@
       var det = el('div', 'work__detail');
       if (p['status_' + l] || p.status_pt) det.appendChild(el('p', 'work__status', p['status_' + l] || p.status_pt));
       det.appendChild(el('p', '', p['desc_' + l] || p.desc_pt));
+      var tl = techList(p.tech, LINK[l].tech); if (tl) det.appendChild(tl);
       var acts = el('div', 'work__acts');
       if (p.kind === 'agent') {
         if (agentCfg && agentCfg.available) {
@@ -418,13 +427,12 @@
     'h.lede': 'AI agents, systems and automations, internal and customer-facing, built with professional rigor and attention to every detail: organized data, more conversions and leaner operations.',
     'h.work': 'See the work',
     'w.title': 'On screen, live.',
-    's.open': 'Open source', 'w.repo': 'Answers 24/7, runs the sales funnel, follows up, and generates and publishes websites with the Claude Agent SDK. Python, tests and CI.', 'l.code': 'See the code',
-    's.live': 'Live · my own product', 'w.ever': 'SEO and AI search readiness audit. React and TypeScript, Node, OpenRouter and SQLite.', 'l.open': 'Open site',
-    's.demos': 'Live · four demos with fictional brands', 'w.land': 'Websites for clinics, gyms, dentists and law firms, with the WhatsApp message built from the visitor’s choices.',
-    'w.webn': 'Professional website', 's.live2': 'Live · my own offer', 'w.web': 'A fast website that works on phones and takes the customer straight to WhatsApp.',
-    's.prev': 'Client preview', 'l.prev': 'Open preview',
-    's.demo': 'Demo · fictional person', 'w.livia': 'A website template for English teachers that I show to people who want one.', 'l.demo': 'Open demo',
-    'w.all': 'See all projects',     'w.foot': 'The websites on this list run on my own server: Docker Swarm, Traefik and Coolify, with automatic HTTPS.',
+    's.open': 'Open source', 'w.repo': 'Answers 24/7, runs the sales funnel, follows up, and generates and publishes websites with the Claude Agent SDK. Web panel with costs in US$ and R$, tests and CI.', 'l.code': 'See the code',
+    'w.tedspn': 'TEDSP résumé and portfolio', 's.tedsp': 'Live · tedsptech.com', 'w.tedsp': 'My résumé site in Portuguese and English, with case studies synced from GitHub issues and its own panel for publishing content.', 'l.open': 'Open site',
+    's.live': 'Live · my own product', 'w.vaga': 'An AI resume funnel: quiz, PDF or Word upload, ATS score, protected preview and payment via Pix.',
+    'w.clinicn': 'Conversation intelligence for clinics', 's.clinic': 'Case study · healthtech, 2026', 'w.clinic': 'Turns WhatsApp conversations between front desks and patients into metrics, a CRM with an automatic Kanban board and AI reports. Used by more than 30 clinics.', 'l.case': 'Read the case study',
+    'w.central': 'An AI job board: imports posts from Instagram, writes the text and artwork, and publishes now or on a schedule to many WhatsApp groups.',
+    'w.all': 'See all projects',     'w.foot': 'The live websites on this list run on my own server: Docker Swarm, Traefik and Coolify, with automatic HTTPS.',
     'c.title': 'Before the code, a question.',
     'c.lede': 'I start with the process, not the tool. A system is done when nobody has to remember anything, not even when the API goes down.',
     'c.end': 'One appointment on the calendar. Exactly one, even with a failure halfway through.',

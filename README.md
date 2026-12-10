@@ -14,6 +14,8 @@ um jeito diferente:
 
 1. **Mesa:** apresentação. Os objetos se acomodam ao carregar e saem da mesa conforme o scroll.
 2. **Na tela, no ar:** os projetos aparecem no notebook e no celular, um por vez, enquanto a lista avança.
+   Cada projeto mostra as tecnologias usadas, com Python destacado. Os estudos de caso apontam para as issues do repositório
+   [tedsp-portfolio](https://github.com/ThalysonPin/tedsp-portfolio/issues).
    O botão **Ver todos os projetos** abre [/projetos/](projetos/), com todos os projetos, o GitHub e o LinkedIn.
 3. **Caderno:** como eu penso um projeto, em três passos.
    - A primeira página se escreve sozinha.
@@ -170,7 +172,8 @@ Para testar só o chat, copie `agent-chat.js` e `agent-chat.css` para `example/`
 - **Projetos:** controla a lista de trabalhos do portfólio:
   - o que aparece e em que ordem;
   - nome, status e descrição em PT e EN;
-  - link e link da documentação;
+  - link (abrir site, ver o código, ler o estudo de caso…) e link da documentação;
+  - tecnologias, separadas por vírgula;
   - telas do notebook e do celular (upload de JPG, PNG ou WebP, até 3 MB).
 
   Os projetos saem em `GET /api/projects`, e o tipo "Agente" abre o chat.

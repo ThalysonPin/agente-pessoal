@@ -190,7 +190,7 @@
   function setShot(name, path) { pf[name].value = path || ''; var img = $('#' + name + '_img'); if (path) img.src = path.charAt(0) === '/' ? path : '/' + path; else img.removeAttribute('src'); }
   function pickProj(id) {
     curProj = id; var p = projects.find(function (x) { return x.id === id; }) || { kind: 'site', visible: true, link_kind: 'open' };
-    ['kind', 'name_pt', 'name_en', 'status_pt', 'status_en', 'desc_pt', 'desc_en', 'url', 'link_kind', 'docs_url'].forEach(function (k) { pf[k].value = p[k] || (k === 'link_kind' ? 'open' : k === 'kind' ? 'site' : ''); });
+    ['kind', 'name_pt', 'name_en', 'status_pt', 'status_en', 'desc_pt', 'desc_en', 'url', 'link_kind', 'docs_url', 'tech'].forEach(function (k) { pf[k].value = p[k] || (k === 'link_kind' ? 'open' : k === 'kind' ? 'site' : ''); });
     pf.visible.checked = p.visible !== false; setShot('shot_d', p.shot_d); setShot('shot_m', p.shot_m); renderProjects();
   }
   $('#proj-new').addEventListener('click', function () { curProj = null; pickProj(null); curProj = null; renderProjects(); pf.name_pt.focus(); });
@@ -204,7 +204,7 @@
   pf.addEventListener('submit', function (e) {
     e.preventDefault();
     var body = { visible: pf.visible.checked };
-    ['kind', 'name_pt', 'name_en', 'status_pt', 'status_en', 'desc_pt', 'desc_en', 'url', 'link_kind', 'docs_url', 'shot_d', 'shot_m'].forEach(function (k) { body[k] = pf[k].value; });
+    ['kind', 'name_pt', 'name_en', 'status_pt', 'status_en', 'desc_pt', 'desc_en', 'url', 'link_kind', 'docs_url', 'tech', 'shot_d', 'shot_m'].forEach(function (k) { body[k] = pf[k].value; });
     (curProj ? api('PUT', '/api/admin/projects/' + curProj, body) : api('POST', '/api/admin/projects', body))
       .then(function (r) { curProj = r.id; say($('#proj-msg'), 'Salvo. Já aparece no site.', true); loadProjects(); })
       .catch(function (err) { say($('#proj-msg'), err.message); });

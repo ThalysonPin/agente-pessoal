@@ -492,3 +492,26 @@ main { margin-left: var(--ruler); }
   .obj--phone-w { --w: 17vw; right: 8vw; }
 }
 .bar__here { white-space: nowrap; }
+
+/* --- technologies on each project (Python first and in the accent) --- */
+.tech { display: flex; flex-wrap: wrap; gap: 4px 5px; margin: 2px 0 0; padding: 0; list-style: none; }
+.tech__i { font: 500 10.5px/1 var(--sc-font-mono); letter-spacing: .02em; color: var(--sc-ink); padding: 4px 7px 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(26,26,26,.16); background: rgba(255,253,247,.7); white-space: nowrap; }
+.tech__i--py { color: var(--accent-text); box-shadow: inset 0 0 0 1px currentColor; background: #fff3ec; }
+@media (max-width: 700px) {   /* one line on phones: the list is long and the screen is busy */
+  .work__detail .tech { flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .tech__i { font-size: 10px; padding: 3px 6px 2px; }
+}
+@media (max-width: 700px) and (max-height: 620px) { .work__detail .tech { display: none; } }   /* short phones: keep the copy clear of the devices */
+/* short desktop windows (laptops): ten projects don't fit centred, so the list starts under the top bar and gets denser */
+@media (min-width: 901px) and (max-height: 940px) {
+  .work__copy { top: calc(var(--bar) + 10px); transform: none; }
+  .work__title { font-size: var(--sc-t-xl); }
+  .work__list { margin-top: var(--sc-3); }
+  .js .work__item:not(.is-on) .work__name { min-height: 30px; }
+  .work__detail { gap: 5px; padding-bottom: 10px; }
+  .work__all { margin-top: var(--sc-3); }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .js .work__item:not(.is-on) .work__name { min-height: 26px; font-size: var(--sc-t-xs); }
+  .work__foot { display: none; }
+}

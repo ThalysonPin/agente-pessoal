@@ -114,15 +114,16 @@ def list_projects(include_hidden: bool = True) -> list[dict[str, Any]]:
 
 
 PROJECT_FIELDS = ("kind", "name_pt", "name_en", "status_pt", "status_en", "desc_pt", "desc_en",
-                  "url", "link_kind", "docs_url", "shot_d", "shot_m")
+                  "url", "link_kind", "docs_url", "shot_d", "shot_m", "tech")
 
 
 def _clean_project(p: dict[str, Any]) -> dict[str, Any]:
     d = {k: str(p.get(k, "") or "")[:600] for k in PROJECT_FIELDS}
     if d["kind"] not in ("agent", "site"):
         d["kind"] = "site"
-    if d["link_kind"] not in ("code", "open", "prev", "demo", "none"):
+    if d["link_kind"] not in ("code", "open", "prev", "demo", "case", "none"):
         d["link_kind"] = "open"
+    d["tech"] = ", ".join(t.strip() for t in d["tech"].split(",") if t.strip())[:300]
     for k in ("url", "docs_url"):
         if d[k] and not d[k].startswith(("https://", "http://")):
             d[k] = ""

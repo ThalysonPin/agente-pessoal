@@ -30,7 +30,8 @@ def _actions_block(page: str) -> str:
     names = {}
     for p in store.list_projects(include_hidden=False):
         status = f" ({p['status_pt']})" if p.get("status_pt") else ""
-        lines.append(f"- projeto:{p['id']}: {p['name_pt']}{status}")
+        tech = f" — tecnologias: {p['tech']}" if p.get("tech") else ""
+        lines.append(f"- projeto:{p['id']}: {p['name_pt']}{status}{tech}")
         names[p["id"]] = p["name_pt"]
     where = ""
     if page:

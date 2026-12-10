@@ -7,16 +7,16 @@
 
   var T = {
     pt: { skip: 'Pular para os projetos', back: 'Voltar à mesa', kicker: 'Projetos', title: 'Tudo o que está na mesa.',
-          lede: 'Agentes de IA, sistemas, automações e sites que construí, do código aberto às prévias para clientes. Cada um com o link para ver funcionando.',
+          lede: 'Agentes de IA, sistemas e automações que construí, do código aberto aos estudos de caso. Cada um com as tecnologias usadas e o link para ver funcionando ou ler como foi feito.',
           gh: 'Ver o código', li: 'Ver a trajetória',
           empty: 'Não consegui carregar a lista agora. Veja os projetos na <a href="/#trabalhos">página inicial</a>.',
-          open: 'Abrir site', prev: 'Abrir prévia', demo: 'Abrir demo', code: 'Ver o código', docs: 'Documentação no GitHub',
+          open: 'Abrir site', prev: 'Abrir prévia', demo: 'Abrir demo', code: 'Ver o código', case: 'Ler o estudo de caso', docs: 'Documentação no GitHub', tech: 'Tecnologias',
           talk: 'Conversar com o agente', soon: 'O agente está sendo configurado. Volte em breve.', agent: 'Agente pessoal', ask: 'Pergunte sobre os projetos, a experiência ou como ele trabalha.' },
     en: { skip: 'Skip to the projects', back: 'Back to the desk', kicker: 'Projects', title: 'Everything on the desk.',
-          lede: 'AI agents, systems, automations and websites I built, from open source to client previews. Each one with a link to see it working.',
+          lede: 'AI agents, systems and automations I built, from open source to case studies. Each one with the technologies used and a link to see it working or read how it was built.',
           gh: 'See the code', li: 'See my career',
           empty: 'I couldn’t load the list right now. See the projects on the <a href="/#trabalhos">home page</a>.',
-          open: 'Open site', prev: 'Open preview', demo: 'Open demo', code: 'See the code', docs: 'Docs on GitHub',
+          open: 'Open site', prev: 'Open preview', demo: 'Open demo', code: 'See the code', case: 'Read the case study', docs: 'Docs on GitHub', tech: 'Technologies',
           talk: 'Talk to the agent', soon: 'The agent is being set up. Check back soon.', agent: 'Personal agent', ask: 'Ask about his projects, experience or how he works.' }
   };
   function L() { return root.lang === 'en' ? 'en' : 'pt'; }
@@ -62,6 +62,12 @@
       var st = p['status_' + l] || p.status_pt; if (st) body.appendChild(el('p', 'card__status', st));
       body.appendChild(el('h2', 'card__name', p['name_' + l] || p.name_pt));
       body.appendChild(el('p', 'card__desc', p['desc_' + l] || p.desc_pt));
+      var techs = String(p.tech || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (techs.length) {
+        var tu = el('ul', 'tech'); tu.setAttribute('aria-label', t.tech);
+        techs.forEach(function (x) { tu.appendChild(el('li', 'tech__i' + (/^python\b/i.test(x) ? ' tech__i--py' : ''), x)); });
+        body.appendChild(tu);
+      }
       var acts = el('div', 'card__acts');
       if (p.kind === 'agent') {
         if (agentCfg && agentCfg.available) {
