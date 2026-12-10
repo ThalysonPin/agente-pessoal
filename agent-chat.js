@@ -18,12 +18,12 @@
     pt: { title: 'Agente do Thalyson', sub: 'IA treinada no perfil, na experiência e nos projetos dele.', ph: 'Escreva sua pergunta', send: 'Enviar', close: 'Fechar', clear: 'Nova conversa',
           ai: 'É um agente de IA: pode errar. Para assuntos sérios, fale direto com o Thalyson.', off: 'O agente está sendo configurado. Volte em breve.',
           fail: 'Não consegui responder agora. Tente de novo em instantes.', busy: 'Muitas mensagens seguidas. Espere alguns minutos e tente de novo.', src: 'Fontes', you: 'Você', bot: 'Agente', idle: 'Pergunte algo ao agente.',
-          fab: 'Conversar com o agente de IA do Thalyson', pill: 'Fale com meu agente de IA', tip: 'Oi! Sou o agente de IA do Thalyson. Pergunte sobre os projetos, a experiência ou como ele trabalha.', tipx: 'Dispensar',
+          fab: 'Conversar com o agente de IA do Thalyson', pill: 'Fale com meu agente de IA', pills: 'Fale com meu agente', tip: 'Oi! Sou o agente de IA do Thalyson. Pergunte sobre os projetos, a experiência ou como ele trabalha.', tipx: 'Dispensar',
           showing: 'Mostrando', again: 'Mostrar de novo', online: 'online', soon: 'em configuração' },
     en: { title: "Thalyson's agent", sub: 'AI trained on his profile, experience and projects.', ph: 'Type your question', send: 'Send', close: 'Close', clear: 'New chat',
           ai: 'This is an AI agent and it can make mistakes. For anything serious, talk to Thalyson directly.', off: 'The agent is being set up. Check back soon.',
           fail: "I couldn't answer right now. Please try again in a moment.", busy: 'Too many messages in a row. Wait a few minutes and try again.', src: 'Sources', you: 'You', bot: 'Agent', idle: 'Ask the agent something.',
-          fab: "Chat with Thalyson's AI agent", pill: 'Talk to my AI agent', tip: "Hi! I'm Thalyson's AI agent. Ask about his projects, experience or how he works.", tipx: 'Dismiss',
+          fab: "Chat with Thalyson's AI agent", pill: 'Talk to my AI agent', pills: 'Talk to my agent', tip: "Hi! I'm Thalyson's AI agent. Ask about his projects, experience or how he works.", tipx: 'Dismiss',
           showing: 'Showing', again: 'Show again', online: 'online', soon: 'being set up' }
   };
   function L() { return root.lang === 'en' ? 'en' : 'pt'; }
@@ -104,7 +104,9 @@
   function fabLabels() {
     if (!fab) return;
     fab.setAttribute('aria-label', t('fab') + ' (' + (on() ? t('online') : t('soon')) + ')');
-    pill.textContent = t('pill');
+    pill.textContent = '';
+    pill.appendChild(el('span', 'agent-fab__pill-l', t('pill')));
+    pill.appendChild(el('span', 'agent-fab__pill-s', t('pills')));
     tip.querySelector('.agent-tip__text').textContent = t('tip');
     tip.querySelector('.agent-tip__x').setAttribute('aria-label', t('tipx'));
     fab.parentNode.classList.toggle('is-off', !on());

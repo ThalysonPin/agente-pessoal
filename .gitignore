@@ -1,4 +1,5 @@
-# This folder also holds the portfolio site; only the agent is published. Everything is ignored except:
+# Portfolio site + agent. Personal files (assets/: photos, avatar, CVs, screenshots), data and tests stay out.
+# Everything is ignored except:
 /*
 !/.gitignore
 !/.dockerignore
@@ -7,6 +8,15 @@
 !/README.md
 !/agent-chat.js
 !/agent-chat.css
+!/index.html
+!/site.css
+!/site.js
+!/scrollcraft.css
+!/scrollcraft.js
+!/projetos/
+!/lab/
+/lab/*
+!/lab/build.sh
 !/example/
 !/server/
 /server/*

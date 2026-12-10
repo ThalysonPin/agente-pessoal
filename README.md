@@ -1,12 +1,41 @@
-# Agente pessoal (TEDSP)
+# Portfólio pessoal com agente de IA (TEDSP)
 
-Um agente de IA que responde, no meu portfólio, perguntas sobre a minha experiência, os meus projetos e o meu
-jeito de trabalhar. Feito em **Python (FastAPI)**, com **RAG na Pinecone** e o LLM via **OpenRouter**.
+O meu portfólio pessoal, com um agente de IA que responde perguntas sobre a minha
+experiência, os meus projetos e o meu jeito de trabalhar.
 
-O mesmo servidor entrega o site e tem um painel protegido por login, onde configuro o agente, a base de
-conhecimento e os projetos que aparecem no portfólio.
+- **Site:** HTML, CSS e JavaScript puro, sem framework.
+- **Agente:** **Python (FastAPI)**, com **RAG na Pinecone** e o LLM via **OpenRouter**.
+- **Servidor:** o mesmo servidor entrega o site e tem um painel protegido por login, onde configuro o agente, a base de conhecimento e os projetos que aparecem no portfólio.
 
-## Como funciona
+## O site: uma mesa de trabalho vista de cima
+
+A página é uma mesa com objetos de verdade (notebook, celular, caderno, pasta, cartão). Cada seção usa o scroll de
+um jeito diferente:
+
+1. **Mesa:** apresentação. Os objetos se acomodam ao carregar e saem da mesa conforme o scroll.
+2. **Na tela, no ar:** os projetos aparecem no notebook e no celular, um por vez, enquanto a lista avança.
+   O botão **Ver todos os projetos** abre [/projetos/](projetos/), com todos os projetos, o GitHub e o LinkedIn.
+3. **Caderno:** como eu penso um projeto, em três passos.
+   - A primeira página se escreve sozinha.
+   - Um scroll vira para a segunda, que desenha o fluxo sozinha.
+   - O próximo scroll sai da seção.
+4. **Pasta:** experiência e formação, em folhas que se empilham.
+5. **Cartão:** contato e currículo. O cartão vira com um clique.
+
+Detalhes:
+
+- **Navegação:**
+  - no computador, uma régua de corte na lateral mostra a seção atual;
+  - no celular, ela vira uma faixa de progresso sob o topo.
+- **Idiomas:** português e inglês, escolhidos no topo e lembrados no navegador.
+- **Movimento reduzido:** com `prefers-reduced-motion`, nada fica preso ao scroll e todo o conteúdo aparece resolvido.
+- **Lista de projetos:** vem de `/api/projects`, gerenciada no painel. Sem o servidor, a página mostra a lista que está no HTML.
+- **Motor das animações:** [scrollcraft.js](scrollcraft.js) e [scrollcraft.css](scrollcraft.css) formam o motor genérico. As animações desta página estão em [site.js](site.js).
+
+**O que não está aqui:** a pasta `assets/` (fotos, avatar do agente, currículos e capturas de tela) é pessoal e fica
+fora do repositório. O site roda sem ela, só sem as imagens.
+
+## Como o agente funciona
 
 ```
 visitante ──► site ──► POST /api/agent/chat (SSE)
@@ -68,6 +97,12 @@ No celular, o chat ocupa a tela; ele fecha antes de navegar e mostra um aviso.
 ## Estrutura
 
 ```
+index.html        página principal (a mesa)
+site.css          tema e layout de cada seção
+site.js           animações de scroll, lista de projetos, idiomas e window.TedspSite (ações do agente)
+projetos/         página com todos os projetos, o GitHub e o LinkedIn
+scrollcraft.*     motor genérico das animações
+lab/build.sh      gera dist/, a pasta que o servidor entrega
 server/app/
   main.py         rotas, limites de uso, cabeçalhos de segurança
   agent.py        RAG + streaming da OpenRouter
@@ -91,6 +126,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp ../.env.example ../.env
 .venv/bin/python -m app.hashpw      # digite a senha; cole o hash em ADMIN_PASSWORD_HASH
 SITE_DIR=../example .venv/bin/uvicorn app.main:app --port 8000
+```
+
+Para rodar o portfólio inteiro, gere `dist/` e aponte o servidor para ela:
+
+```bash
+bash lab/build.sh
+cd server && SITE_DIR=../dist .venv/bin/uvicorn app.main:app --port 8000
 ```
 
 Para testar só o chat, copie `agent-chat.js` e `agent-chat.css` para `example/`. Depois abra
@@ -151,7 +193,7 @@ Para testar só o chat, copie `agent-chat.js` e `agent-chat.css` para `example/`
 
 ```bash
 docker build -t agente-pessoal .                          # usa example/ como site
-docker build -t agente-pessoal --build-arg SITE_SRC=dist .  # ou o seu site já gerado
+docker build -t agente-pessoal --build-arg SITE_SRC=dist .  # ou o portfólio (rode lab/build.sh antes)
 docker run -p 8000:8000 -v agente-data:/data --env-file .env agente-pessoal
 ```
 

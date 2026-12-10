@@ -18,7 +18,7 @@ def run() -> None:
     if store.count_projects() == 0:
         projects = json.loads(config.SEED_PROJECTS.read_text(encoding="utf-8")) if config.SEED_PROJECTS.exists() else DEFAULT_PROJECTS
         for p in projects:
-            store.save_project({**p, "visible": True})
+            store.save_project({"visible": True, **p})
     if store.count_docs() == 0:
         files = sorted(f for f in config.KNOWLEDGE_DIR.glob("*.md") if not f.name.startswith("_"))
         files = files or sorted(config.KNOWLEDGE_DIR.glob("_*.md"))
