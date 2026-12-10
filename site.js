@@ -428,7 +428,7 @@
     'h.work': 'See the work',
     'w.title': 'On screen, live.',
     's.open': 'Open source', 'w.repo': 'Answers 24/7, runs the sales funnel, follows up, and generates and publishes websites with the Claude Agent SDK. Web panel with costs in US$ and R$, tests and CI.', 'l.code': 'See the code',
-    'w.tedspn': 'TEDSP résumé and portfolio', 's.tedsp': 'Live · tedsptech.com', 'w.tedsp': 'My résumé site in Portuguese and English, with case studies synced from GitHub issues and its own panel for publishing content.', 'l.open': 'Open site',
+    'w.tedspn': 'TEDSP résumé and portfolio', 's.tedsp': 'Open source · my previous résumé site', 'w.tedsp': 'My résumé site in Portuguese and English, previously at tedsptech.com, with case studies synced from GitHub issues and its own panel for publishing content.', 'l.open': 'Open site',
     's.live': 'Live · my own product', 'w.vaga': 'An AI resume funnel: quiz, PDF or Word upload, ATS score, protected preview and payment via Pix.',
     'w.clinicn': 'Conversation intelligence for clinics', 's.clinic': 'Case study · healthtech, 2026', 'w.clinic': 'Turns WhatsApp conversations between front desks and patients into metrics, a CRM with an automatic Kanban board and AI reports. Used by more than 30 clinics.', 'l.case': 'Read the case study',
     'w.central': 'An AI job board: imports posts from Instagram, writes the text and artwork, and publishes now or on a schedule to many WhatsApp groups.',
