@@ -13,6 +13,15 @@ class RagNotConfigured(RuntimeError):
     pass
 
 
+class RagIndexIncompatible(RuntimeError):
+    pass
+
+
+# Models Pinecone can run inside the index (integrated inference). OpenAI models such as
+# text-embedding-3-large are NOT among them: an index tagged with one only stores vectors.
+INTEGRATED_MODELS = ("multilingual-e5-large", "llama-text-embed-v2")
+
+
 def _pc():
     key = store.secret("pinecone_api_key")
     if not key:
@@ -27,12 +36,32 @@ def _pc():
 def _index(create: bool = False):
     s = store.get_settings()
     pc, name = _pc(), s["pinecone_index"]
-    if create and not pc.has_index(name):
+    if not pc.has_index(name):
+        if not create:
+            raise RagNotConfigured(f"o índice {name} ainda não existe: clique em Reindexar")
+        if s["embed_model"] not in INTEGRATED_MODELS:
+            raise RagIndexIncompatible(
+                f"o modelo {s['embed_model']} não roda dentro da Pinecone. Use {' ou '.join(INTEGRATED_MODELS)}.")
         pc.create_index_for_model(
             name=name, cloud=s["pinecone_cloud"], region=s["pinecone_region"],
             embed={"model": s["embed_model"], "field_map": {"text": "chunk_text"}},
         )
+    else:
+        _check_integrated(pc, name)
     return pc.Index(name=name), s
+
+
+def _check_integrated(pc, name: str) -> None:
+    key = "checked:" + name
+    if _client_cache.get(key):
+        return
+    if not getattr(pc.describe_index(name), "embed", None):
+        raise RagIndexIncompatible(
+            f"o índice {name} foi criado sem modelo de embedding integrado (só guarda vetores prontos), "
+            "e este agente manda texto para a Pinecone transformar. Troque o campo Índice por um nome "
+            "que ainda não existe (ex.: portfolio-agente), deixe o modelo em multilingual-e5-large e "
+            "clique em Reindexar: o sistema cria o índice certo sozinho.")
+    _client_cache[key] = True
 
 
 def chunk(text: str, size: int = 900, overlap: int = 150) -> list[str]:
@@ -92,10 +121,11 @@ def status() -> dict[str, Any]:
         s = store.get_settings()
         if not pc.has_index(s["pinecone_index"]):
             return {"ok": True, "index_exists": False}
+        _check_integrated(pc, s["pinecone_index"])
         stats = pc.Index(name=s["pinecone_index"]).describe_index_stats()
         ns = (stats.namespaces or {}).get(s["pinecone_namespace"])
         return {"ok": True, "index_exists": True, "vectors": getattr(ns, "vector_count", 0) if ns else 0}
-    except RagNotConfigured as e:
+    except (RagNotConfigured, RagIndexIncompatible) as e:
         return {"ok": False, "error": str(e)}
     except Exception as e:  # surface the provider message to the admin only
         return {"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}

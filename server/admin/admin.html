@@ -82,9 +82,9 @@
         <div class="row3">
           <label>Nuvem <input name="pinecone_cloud"></label>
           <label>Região <input name="pinecone_region"></label>
-          <label>Modelo de embedding <input name="embed_model"></label>
+          <label>Modelo de embedding <select name="embed_model"><option value="multilingual-e5-large">multilingual-e5-large (recomendado, bom em português)</option><option value="llama-text-embed-v2">llama-text-embed-v2</option></select></label>
         </div>
-        <p class="hint">O índice é criado na primeira indexação, com embeddings integrados da Pinecone. Mudar o modelo de embedding exige um índice novo.</p>
+        <p class="hint">Use um nome de índice que ainda não exista: o sistema cria o índice na primeira indexação, já com o modelo de embedding da Pinecone. Índices criados à mão no site da Pinecone (por exemplo, com text-embedding-3-large da OpenAI) não servem. Mudar o modelo exige um índice novo.</p>
       </fieldset>
       <fieldset class="wide">
         <legend>Comportamento</legend>

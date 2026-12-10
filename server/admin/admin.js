@@ -49,7 +49,7 @@
         if (!el.name || !(el.name in s)) return;
         if (el.type === 'checkbox') el.checked = !!s[el.name];
         else if (Array.isArray(s[el.name])) el.value = s[el.name].join('\n');
-        else el.value = s[el.name];
+        else { el.value = s[el.name]; if (el.tagName === 'SELECT' && el.value === '' && el.options.length) el.selectedIndex = 0; }
       });
       sf.openrouter_api_key.value = ''; sf.anthropic_api_key.value = ''; sf.pinecone_api_key.value = '';
       $('#or-hint').textContent = s.openrouter_from_env ? 'Usando a chave do ambiente (.env).' : (s.openrouter_api_key_set ? 'Chave salva ' + s.openrouter_api_key_hint : 'Nenhuma chave salva.');

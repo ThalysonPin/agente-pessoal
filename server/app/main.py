@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from collections import defaultdict, deque
@@ -208,6 +209,15 @@ def put_settings(values: dict[str, Any]):
                 clean[k] = str(v)[:8000]
         except (TypeError, ValueError):
             raise HTTPException(400, f"valor inválido em {k}")
+    allowed = {"llm_provider": ("openrouter", "anthropic"), "anthropic_effort": agent.ANTHROPIC_EFFORTS,
+               "embed_model": rag.INTEGRATED_MODELS}
+    for k, ok in allowed.items():
+        if k in clean and clean[k] not in ok:
+            raise HTTPException(400, f"valor inválido em {k}: use {', '.join(ok)}")
+    if "pinecone_index" in clean:
+        clean["pinecone_index"] = clean["pinecone_index"].strip().lower()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,44}", clean["pinecone_index"]):
+            raise HTTPException(400, "nome de índice inválido: use letras minúsculas, números e hífen")
     store.set_settings(clean)
     return store.public_settings(store.get_settings())
 
@@ -307,6 +317,8 @@ def remove_doc(did: str):
 async def reindex():
     try:
         return await run_in_threadpool(rag.reindex_all)
+    except rag.RagIndexIncompatible as e:
+        raise HTTPException(400, f"Pinecone: {e}")
     except rag.RagNotConfigured as e:
         raise HTTPException(400, str(e))
     except Exception as e:
