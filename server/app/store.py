@@ -14,7 +14,10 @@ _lock = threading.Lock()
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "agent_enabled": True,
+    "llm_provider": "openrouter",          # "openrouter" or "anthropic" (Claude API)
     "model": "anthropic/claude-haiku-4.5",
+    "anthropic_model": "claude-opus-5-5",
+    "anthropic_effort": "low",
     "temperature": 0.3,
     "max_tokens": 600,
     "top_k": 5,
@@ -41,9 +44,10 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "suggestions_pt": ["Com o que ele trabalha hoje?", "Ele fala inglês?", "Como ele começa um projeto?"],
     "suggestions_en": ["What does he work on today?", "Is he available for remote work?", "How does he start a project?"],
     "openrouter_api_key": "",
+    "anthropic_api_key": "",
     "pinecone_api_key": "",
 }
-SECRET_KEYS = {"openrouter_api_key", "pinecone_api_key"}
+SECRET_KEYS = {"openrouter_api_key", "anthropic_api_key", "pinecone_api_key"}
 
 
 def _conn() -> sqlite3.Connection:
@@ -96,12 +100,14 @@ def public_settings(s: dict[str, Any]) -> dict[str, Any]:
         out[k + "_set"] = bool(v)
         out[k + "_hint"] = ("…" + v[-4:]) if len(v) > 8 else ""
     out["openrouter_from_env"] = bool(config.OPENROUTER_API_KEY)
+    out["anthropic_from_env"] = bool(config.ANTHROPIC_API_KEY)
     out["pinecone_from_env"] = bool(config.PINECONE_API_KEY)
     return out
 
 
 def secret(name: str) -> str:
-    env_val = {"openrouter_api_key": config.OPENROUTER_API_KEY, "pinecone_api_key": config.PINECONE_API_KEY}[name]
+    env_val = {"openrouter_api_key": config.OPENROUTER_API_KEY, "anthropic_api_key": config.ANTHROPIC_API_KEY,
+               "pinecone_api_key": config.PINECONE_API_KEY}[name]
     return env_val or get_settings().get(name, "")
 
 

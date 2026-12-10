@@ -31,7 +31,6 @@
     });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === L() ? 'true' : 'false'); });
     document.title = (L() === 'en' ? 'Projects' : 'Projetos') + ' · Thalyson Emanuel';
-    try { localStorage.setItem('tedsp-lang', L()); } catch (e) {}
     render();
     if (window.TedspChat) window.TedspChat.lang();
   }
@@ -125,10 +124,23 @@
     where: function () { return 'projetos'; }
   };
 
-  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang); }); });
-  var want = null;
-  try { want = new URLSearchParams(location.search).get('lang') || localStorage.getItem('tedsp-lang'); } catch (e) {}
-  applyLang(want === 'en' ? 'en' : 'pt');
+
+  /* language: an explicit choice (?lang= or the PT/EN buttons) wins; otherwise the visitor's location, read from
+     the browser's time zone (no IP lookup, nothing sent anywhere): Brazil -> pt, anywhere else -> en */
+  var BR_TZ = /^(America\/(Sao_Paulo|Noronha|Belem|Fortaleza|Recife|Araguaina|Maceio|Bahia|Campo_Grande|Cuiaba|Santarem|Porto_Velho|Boa_Vista|Manaus|Eirunepe|Rio_Branco)|Brazil\/)/;
+  function detectLang() {
+    var q = null, saved = null, tz = '';
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'pt') return q;
+    try { saved = localStorage.getItem('tedsp-lang-choice'); } catch (e) {}
+    if (saved === 'en' || saved === 'pt') return saved;
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz) return BR_TZ.test(tz) ? 'pt' : 'en';
+    return /^pt-BR/i.test(navigator.language || '') ? 'pt' : 'en';
+  }
+  function rememberLang(l) { try { localStorage.setItem('tedsp-lang-choice', l); } catch (e) {} }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { rememberLang(b.dataset.lang); applyLang(b.dataset.lang); }); });
+  applyLang(detectLang());
 
   fetch('/api/projects', { headers: { Accept: 'application/json' } })
     .then(function (r) { if (!r.ok) throw new Error('api'); return r.json(); })

@@ -48,6 +48,7 @@ PUBLIC_URL = env("PUBLIC_URL", "https://tedsptech.com")
 
 # Keys may come from the environment; if empty, the admin panel can store them.
 OPENROUTER_API_KEY = env("OPENROUTER_API_KEY")
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY")
 PINECONE_API_KEY = env("PINECONE_API_KEY")
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)

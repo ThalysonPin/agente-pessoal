@@ -424,7 +424,7 @@
     'n.mesa': 'Desk', 'n.tela': 'On screen', 'n.caderno': 'Notebook', 'n.pasta': 'Folder', 'n.cartao': 'Card',
     'a.portrait': 'Thalyson Emanuel, portrait',
     'h.meta': 'Dourados, Brazil · remote · English C1', 'h.role': 'AI Engineer & Full-cycle Dev',
-    'h.lede': 'AI agents, systems and automations, internal and customer-facing, built with professional rigor and attention to every detail: organized data, more conversions and leaner operations.',
+    'h.lede': '400+ automations, 100+ AI agents, 8 successful SaaS and digital products of my own, and 50+ systems and websites delivered. 8 years turning technology into results, with attention to every detail.',
     'h.work': 'See the work',
     'w.title': 'On screen, live.',
     's.open': 'Open source', 'w.repo': 'Answers 24/7, runs the sales funnel, follows up, and generates and publishes websites with the Claude Agent SDK. Web panel with costs in US$ and R$, tests and CI.', 'l.code': 'See the code',
@@ -482,12 +482,23 @@
     document.title = META[l].title; $('meta[name="description"]').content = META[l].desc;
     if (curMark >= 0) here.textContent = marks[curMark].textContent;
     renderWork(); if (window.TedspChat) window.TedspChat.lang();
-    try { localStorage.setItem('tedsp-lang', l); } catch (e) {}
     requestAnimationFrame(layoutRuler);
   }
-  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
-  var want = null;
-  try { want = new URLSearchParams(location.search).get('lang') || localStorage.getItem('tedsp-lang'); } catch (e) {}
-  if (!want && /^en/i.test(navigator.language || '') ) want = 'en';
-  if (want === 'en') setLang('en');
+
+  /* language: an explicit choice (?lang= or the PT/EN buttons) wins; otherwise the visitor's location, read from
+     the browser's time zone (no IP lookup, nothing sent anywhere): Brazil -> pt, anywhere else -> en */
+  var BR_TZ = /^(America\/(Sao_Paulo|Noronha|Belem|Fortaleza|Recife|Araguaina|Maceio|Bahia|Campo_Grande|Cuiaba|Santarem|Porto_Velho|Boa_Vista|Manaus|Eirunepe|Rio_Branco)|Brazil\/)/;
+  function detectLang() {
+    var q = null, saved = null, tz = '';
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'pt') return q;
+    try { saved = localStorage.getItem('tedsp-lang-choice'); } catch (e) {}
+    if (saved === 'en' || saved === 'pt') return saved;
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz) return BR_TZ.test(tz) ? 'pt' : 'en';
+    return /^pt-BR/i.test(navigator.language || '') ? 'pt' : 'en';
+  }
+  function rememberLang(l) { try { localStorage.setItem('tedsp-lang-choice', l); } catch (e) {} }
+  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { rememberLang(b.dataset.lang); setLang(b.dataset.lang); }); });
+  if (detectLang() === 'en') setLang('en');
 })();

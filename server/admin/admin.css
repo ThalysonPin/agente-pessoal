@@ -63,3 +63,4 @@ legend { float: left; width: 100%; font: 500 12px/1 "Geist Mono", monospace; let
 .testchat p.me { background: var(--ink); color: var(--canvas); justify-self: end; }
 .testchat__in { display: flex; gap: 8px; }
 @media (max-width: 860px) { .grid, .split, .row2, .row3 { grid-template-columns: 1fr; } .split aside { position: static; } .tabs { order: 5; width: 100%; margin: 0; overflow-x: auto; } }
+fieldset h3.sub { margin: 14px 0 2px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--soft); text-transform: uppercase; font-family: "Geist Mono", monospace; }

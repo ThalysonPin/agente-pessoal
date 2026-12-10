@@ -51,15 +51,17 @@
         else if (Array.isArray(s[el.name])) el.value = s[el.name].join('\n');
         else el.value = s[el.name];
       });
-      sf.openrouter_api_key.value = ''; sf.pinecone_api_key.value = '';
+      sf.openrouter_api_key.value = ''; sf.anthropic_api_key.value = ''; sf.pinecone_api_key.value = '';
       $('#or-hint').textContent = s.openrouter_from_env ? 'Usando a chave do ambiente (.env).' : (s.openrouter_api_key_set ? 'Chave salva ' + s.openrouter_api_key_hint : 'Nenhuma chave salva.');
+      $('#an-hint').textContent = s.anthropic_from_env ? 'Usando a chave do ambiente (.env).' : (s.anthropic_api_key_set ? 'Chave salva ' + s.anthropic_api_key_hint : 'Nenhuma chave salva.');
       $('#pc-hint').textContent = s.pinecone_from_env ? 'Usando a chave do ambiente (.env).' : (s.pinecone_api_key_set ? 'Chave salva ' + s.pinecone_api_key_hint : 'Nenhuma chave salva.');
     });
   }
   function loadStatus() {
     api('GET', '/api/admin/status').then(function (st) {
       var p = st.pinecone || {}, html = [];
-      html.push(pill(st.openrouter_key, st.openrouter_key ? 'OpenRouter: chave ok' : 'OpenRouter: falta a chave'));
+      if (st.provider === 'anthropic') html.push(pill(st.anthropic_key, st.anthropic_key ? 'Claude: chave ok' : 'Claude: falta a chave'));
+      else html.push(pill(st.openrouter_key, st.openrouter_key ? 'OpenRouter: chave ok' : 'OpenRouter: falta a chave'));
       if (!p.ok) html.push(pill(false, 'Pinecone: ' + (p.error || 'erro')));
       else if (!p.index_exists) html.push(pill(false, 'Pinecone: índice ainda não criado (reindexe a base)'));
       else html.push(pill(true, 'Pinecone: ' + p.vectors + ' trechos indexados'));

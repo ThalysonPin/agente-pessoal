@@ -43,14 +43,27 @@
     <div class="status" id="status"></div>
     <form id="settings-form" class="grid">
       <fieldset>
-        <legend>LLM (OpenRouter)</legend>
+        <legend>LLM</legend>
         <label class="check"><input type="checkbox" name="agent_enabled"> Agente ligado no site</label>
+        <label>Provedor <select name="llm_provider"><option value="openrouter">OpenRouter</option><option value="anthropic">Claude (API da Anthropic)</option></select></label>
+        <p class="hint">O agente usa só o provedor escolhido. As duas chaves podem ficar salvas.</p>
+        <h3 class="sub">OpenRouter</h3>
         <label>Chave da OpenRouter <input type="password" name="openrouter_api_key" autocomplete="off" placeholder="cole para salvar ou trocar"></label>
         <p class="hint" id="or-hint"></p>
         <button type="button" class="link" data-clear="openrouter_api_key">Remover chave salva</button>
         <label>Modelo <input name="model" list="models" required></label>
         <datalist id="models"></datalist>
         <button type="button" class="link" id="load-models">Carregar lista de modelos da OpenRouter</button>
+        <h3 class="sub">Claude (API da Anthropic)</h3>
+        <label>Chave da API do Claude <input type="password" name="anthropic_api_key" autocomplete="off" placeholder="sk-ant-… (cole para salvar ou trocar)"></label>
+        <p class="hint" id="an-hint"></p>
+        <button type="button" class="link" data-clear="anthropic_api_key">Remover chave salva</button>
+        <div class="row2">
+          <label>Modelo do Claude <input name="anthropic_model" list="claude-models"></label>
+          <label>Esforço <select name="anthropic_effort"><option value="low">Baixo (mais rápido)</option><option value="medium">Médio</option><option value="high">Alto</option></select></label>
+        </div>
+        <datalist id="claude-models"><option value="claude-opus-5-5"><option value="claude-sonnet-5-5"><option value="claude-haiku-5-5"><option value="claude-fable-5-2"></datalist>
+        <p class="hint">Temperatura e máx. tokens abaixo valem só para a OpenRouter. No Claude, o tamanho da resposta segue o prompt.</p>
         <div class="row3">
           <label>Temperatura <input type="number" name="temperature" step="0.1" min="0" max="2"></label>
           <label>Máx. tokens <input type="number" name="max_tokens" min="50" max="4000"></label>

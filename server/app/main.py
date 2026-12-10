@@ -75,7 +75,7 @@ def require_admin(req: Request) -> None:
 @app.get("/api/projects")
 def public_projects() -> dict[str, Any]:
     s = store.get_settings()
-    available = bool(s.get("agent_enabled", True) and store.secret("openrouter_api_key"))
+    available = bool(s.get("agent_enabled", True) and agent.provider_key(s))
     return {
         "projects": store.list_projects(include_hidden=False),
         "agent": {
@@ -215,7 +215,9 @@ def put_settings(values: dict[str, Any]):
 @app.get("/api/admin/status", dependencies=[Depends(require_admin)])
 async def status():
     return {"pinecone": await run_in_threadpool(rag.status),
+            "provider": agent.provider(),
             "openrouter_key": bool(store.secret("openrouter_api_key")),
+            "anthropic_key": bool(store.secret("anthropic_api_key")),
             "docs": len(store.list_docs())}
 
 

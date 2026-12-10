@@ -4,7 +4,7 @@ O meu portfólio pessoal, com um agente de IA que responde perguntas sobre a min
 experiência, os meus projetos e o meu jeito de trabalhar.
 
 - **Site:** HTML, CSS e JavaScript puro, sem framework.
-- **Agente:** **Python (FastAPI)**, com **RAG na Pinecone** e o LLM via **OpenRouter**.
+- **Agente:** **Python (FastAPI)**, com **RAG na Pinecone** e o LLM via **OpenRouter** ou pela **API do Claude** (SDK oficial da Anthropic), escolhido no painel.
 - **Servidor:** o mesmo servidor entrega o site e tem um painel protegido por login, onde configuro o agente, a base de conhecimento e os projetos que aparecem no portfólio.
 
 ## O site: uma mesa de trabalho vista de cima
@@ -29,7 +29,7 @@ Detalhes:
 - **Navegação:**
   - no computador, uma régua de corte na lateral mostra a seção atual;
   - no celular, ela vira uma faixa de progresso sob o topo.
-- **Idiomas:** português e inglês, escolhidos no topo e lembrados no navegador.
+- **Idiomas:** português para quem está no Brasil e inglês para o resto do mundo, pelo fuso horário do navegador (sem consultar IP). A escolha feita no topo vale nas próximas visitas, e `?lang=pt|en` força o idioma.
 - **Movimento reduzido:** com `prefers-reduced-motion`, nada fica preso ao scroll e todo o conteúdo aparece resolvido.
 - **Lista de projetos:** vem de `/api/projects`, gerenciada no painel. Sem o servidor, a página mostra a lista que está no HTML.
 - **Motor das animações:** [scrollcraft.js](scrollcraft.js) e [scrollcraft.css](scrollcraft.css) formam o motor genérico. As animações desta página estão em [site.js](site.js).
@@ -45,7 +45,7 @@ visitante ──► site ──► POST /api/agent/chat (SSE)
                            ├─ 1. busca na Pinecone (embeddings integrados, multilingual-e5-large)
                            │      com a pergunta atual e a anterior, para não perder o assunto
                            ├─ 2. monta o prompt: instruções + CONTEXTO recuperado + conversa
-                           └─ 3. OpenRouter em streaming ──► o texto chega ao navegador enquanto é gerado
+                           └─ 3. OpenRouter ou Claude em streaming ──► o texto chega ao navegador enquanto é gerado
 ```
 
 - **Base de conhecimento.**
@@ -107,7 +107,7 @@ scrollcraft.*     motor genérico das animações
 lab/build.sh      gera dist/, a pasta que o servidor entrega
 server/app/
   main.py         rotas, limites de uso, cabeçalhos de segurança
-  agent.py        RAG + streaming da OpenRouter
+  agent.py        RAG + streaming da OpenRouter ou da API do Claude
   rag.py          índice, chunking, reindexação e busca na Pinecone
   store.py        SQLite: configurações, projetos, documentos
   auth.py         hash scrypt da senha e cookie de sessão assinado (HMAC)
@@ -162,8 +162,9 @@ Para testar só o chat, copie `agent-chat.js` e `agent-chat.css` para `example/`
 
 - **Agente:**
   - liga e desliga o agente no site;
-  - chaves da OpenRouter e da Pinecone, salvas no servidor e exibidas só pelos 4 últimos caracteres;
-  - modelo (com a lista da OpenRouter), temperatura, máximo de tokens e top_k;
+  - provedor do LLM: OpenRouter ou Claude (API da Anthropic);
+  - chaves da OpenRouter, do Claude e da Pinecone, salvas no servidor e exibidas só pelos 4 últimos caracteres (ou `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY` e `PINECONE_API_KEY` no ambiente);
+  - modelo da OpenRouter (com a lista), temperatura e máximo de tokens; modelo do Claude (padrão `claude-opus-5-5`) e esforço; top_k;
   - índice, namespace e região da Pinecone;
   - instruções do sistema, boas-vindas e sugestões em PT e EN;
   - limites para visitantes;
