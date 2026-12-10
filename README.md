@@ -39,11 +39,15 @@ O agente pode abrir uma parte da página quando isso ajuda na conversa. Se o vis
 experiência ou de como entrar em contato, a página rola até lá e mostra o item.
 
 1. O servidor acrescenta ao prompt a lista de alvos: as seções fixas (`inicio`, `trabalhos`, `caderno`, `pasta`,
-   `cartao`) e cada projeto visível (`projeto:<id>`), além do que o visitante está vendo naquele momento.
+   `cartao`), a página com todos os projetos (`projetos`) e cada projeto visível (`projeto:<id>`), além do que o
+   visitante está vendo naquele momento.
    A lista fica no código, e não nas instruções editáveis, para nunca sair de sincronia com a página.
 2. Quando faz sentido, o modelo termina a resposta com uma marcação `[[abrir:ALVO]]`.
 3. O navegador esconde a marcação (inclusive enquanto ela ainda está chegando no streaming), confere se o alvo
    existe e chama `window.TedspSite.go(ALVO)`. Embaixo da resposta aparece um botão "Mostrando: …" para abrir de novo.
+
+Quando o alvo fica em outra página do site, a navegação espera um pouco para o visitante ler a resposta. A conversa
+fica guardada na sessão do navegador, e no computador o chat abre de novo na página nova.
 
 No computador, o chat abre como painel lateral, sem cobrir a página, para que o visitante veja a navegação.
 No celular, o chat ocupa a tela; ele fecha antes de navegar e mostra um aviso.

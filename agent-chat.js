@@ -324,12 +324,20 @@
       else { dlg.classList.remove('chat--dock'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     }
     root.classList.add('chat-open');
+    log.scrollTop = log.scrollHeight;   // reopened with history: show the latest lines
     if (fab) fab.setAttribute('aria-expanded', 'true');
     if (!matchMedia('(pointer: coarse)').matches || !msgs.length) setTimeout(function () { if (!input.disabled) input.focus({ preventScroll: true }); }, 30);
   }
   function close() { if (dlg && dlg.open) { if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); root.classList.remove('chat-open', 'chat-docked'); } } }
 
-  document.addEventListener('tedsp:agent', function (e) { cfg = e.detail || cfg; labels(); mirror(); });
+  /* leaving for another page of the site: remember to reopen the docked chat there */
+  function carry() { try { if (dlg && dlg.open && docked()) sessionStorage.setItem('tedsp-chat-reopen', '1'); } catch (e) {} }
+  var reopen = false; try { reopen = sessionStorage.getItem('tedsp-chat-reopen') === '1'; sessionStorage.removeItem('tedsp-chat-reopen'); } catch (e) {}
+
+  document.addEventListener('tedsp:agent', function (e) {
+    cfg = e.detail || cfg; labels(); mirror();
+    if (reopen && docked() && cfg && cfg.available) { reopen = false; open(); }
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildFab); else buildFab();
-  window.TedspChat = { open: open, close: close, mirror: mirror, lang: function () { labels(); mirror(); } };
+  window.TedspChat = { open: open, close: close, carry: carry, mirror: mirror, lang: function () { labels(); mirror(); } };
 })();

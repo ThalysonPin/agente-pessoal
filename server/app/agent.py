@@ -21,6 +21,7 @@ SECTIONS = [
     ("caderno", "caderno: como Thalyson pensa um projeto, do problema ao fluxo desenhado"),
     ("pasta", "pasta: experiência profissional, empregos e formação"),
     ("cartao", "cartão: contato (WhatsApp, LinkedIn, GitHub) e download do currículo"),
+    ("projetos", "página com todos os projetos, o GitHub e o LinkedIn (abre outra página)"),
 ]
 
 
